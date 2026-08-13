@@ -1,0 +1,11 @@
+{
+  "name": "feel-english",
+  "description": "Build an English-first sense for core words and chunks through contextual examples, production, recall, and durable study records.",
+  "version": "2026.813.1786579183",
+  "author": {
+    "name": "fhdufhdu"
+  },
+  "homepage": "https://github.com/fhdufhdu/fhdufhdu-plugins",
+  "repository": "https://github.com/fhdufhdu/fhdufhdu-plugins",
+  "license": "MIT"
+}
