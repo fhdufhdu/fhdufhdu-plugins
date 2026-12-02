@@ -21,6 +21,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from collections import defaultdict
 
 SIG_WIDTH = 140
@@ -134,15 +135,19 @@ def outline_astgrep(paths: list[str]) -> dict[str, list[tuple[int, int, int, str
     result: dict[str, list] = defaultdict(list)
     if not langs:
         return result
-    cmd = ["ast-grep", "scan", "--inline-rules", build_rules(langs), "--json=stream", *paths]
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+    # 대상 레포의 sgconfig.yml(customLanguages의 네이티브 라이브러리 등)을 읽지 않도록
+    # 빈 임시 디렉터리에서 절대 경로로 실행한다.
+    cmd = ["ast-grep", "scan", "--inline-rules", build_rules(langs), "--json=stream",
+           "--", *(os.path.abspath(p) for p in paths)]
+    with tempfile.TemporaryDirectory() as empty:
+        proc = subprocess.run(cmd, capture_output=True, text=True, cwd=empty)
     if proc.returncode != 0 and not proc.stdout:
         raise RuntimeError(proc.stderr.strip()[:500])
     spans: dict[str, list] = defaultdict(list)
     for line in proc.stdout.splitlines():
         m = json.loads(line)
         r = m["range"]
-        spans[os.path.normpath(m["file"])].append((r["start"]["line"] + 1, r["end"]["line"] + 1,
+        spans[os.path.realpath(m["file"])].append((r["start"]["line"] + 1, r["end"]["line"] + 1,
                                  r["byteOffset"]["start"], r["byteOffset"]["end"], m["text"]))
     for file, items in spans.items():
         items.sort(key=lambda x: (x[2], -x[3]))
@@ -175,9 +180,10 @@ def collect(targets: list[str], glob: str | None) -> list[str]:
         if os.path.isfile(t):
             files.append(t)
         elif os.path.isdir(t):
-            cmd = ["rg", "--files", t]
+            cmd = ["rg", "--files"]
             if glob:
                 cmd += ["--glob", glob]
+            cmd += ["--", t]
             proc = subprocess.run(cmd, capture_output=True, text=True)
             files += sorted(proc.stdout.splitlines())
         else:
@@ -229,7 +235,7 @@ def main() -> int:
                 except SyntaxError:
                     items = outline_regex(f)
             elif have_sg:
-                items = sg_result.get(f, [])
+                items = sg_result.get(os.path.realpath(f), [])
             else:
                 items = outline_regex(f)
             header = f"{f} ({count_lines(f)}줄)"

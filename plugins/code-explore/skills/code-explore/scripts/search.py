@@ -17,9 +17,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from collections import Counter
 
 COL = 160
@@ -51,7 +53,7 @@ def run_rg(args, extra: list[str]) -> int:
     base += extra
     paths = args.paths or ["."]
 
-    cnt = subprocess.run(base + ["--count-matches", "-e", args.pattern, *paths],
+    cnt = subprocess.run(base + ["--count-matches", "-e", args.pattern, "--", *paths],
                          capture_output=True, text=True)
     if cnt.returncode == 2:
         print(cnt.stderr.strip(), file=sys.stderr)
@@ -73,7 +75,7 @@ def run_rg(args, extra: list[str]) -> int:
     cmd = base + ["-n", "-e", args.pattern]
     if args.context:
         cmd += ["-C", str(args.context)]
-    out = subprocess.run(cmd + paths, capture_output=True, text=True)
+    out = subprocess.run(cmd + ["--", *paths], capture_output=True, text=True)
     lines = out.stdout.splitlines()
     limit = args.budget * (1 + 2 * args.context) + 20
     for line in lines[:limit]:
@@ -94,12 +96,17 @@ def run_ast(args) -> int:
     if args.glob:
         for g in args.glob:
             cmd += ["--globs", g]
-    cmd += args.paths or ["."]
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+    # 대상 레포의 sgconfig.yml(customLanguages의 네이티브 라이브러리 등)을 읽지 않도록
+    # 빈 임시 디렉터리에서 절대 경로로 실행한다.
+    cmd += ["--", *(os.path.abspath(p) for p in (args.paths or ["."]))]
+    with tempfile.TemporaryDirectory() as empty:
+        proc = subprocess.run(cmd, capture_output=True, text=True, cwd=empty)
     if proc.returncode not in (0, 1) and not proc.stdout:
         print(proc.stderr.strip()[:800], file=sys.stderr)
         return 2
     matches = [json.loads(l) for l in proc.stdout.splitlines() if l.strip()]
+    for m in matches:
+        m["file"] = os.path.relpath(m["file"])
     if not matches:
         print("# 매치 없음")
         return 1
