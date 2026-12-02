@@ -1,0 +1,33 @@
+{
+  "name": "code-explore",
+  "version": "2026.1119.1795065396",
+  "description": "Explore codebases with few tokens using ripgrep, ast-grep, and Python ast: symbol outlines with line ranges, and budgeted search that summarizes large result sets.",
+  "author": {
+    "name": "fhdufhdu"
+  },
+  "homepage": "https://github.com/fhdufhdu/fhdufhdu-plugins",
+  "repository": "https://github.com/fhdufhdu/fhdufhdu-plugins",
+  "keywords": [
+    "search",
+    "ripgrep",
+    "ast-grep",
+    "code-navigation",
+    "tokens"
+  ],
+  "skills": "./skills/",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "Code Explore",
+    "shortDescription": "적은 토큰으로 코드베이스 탐색",
+    "longDescription": "ripgrep, ast-grep, Python ast로 파일을 통째로 읽지 않고 심볼 개요와 줄 범위를 먼저 보고, 검색 결과가 많으면 파일별 개수로 요약해 좁힌 뒤 필요한 줄만 읽습니다.",
+    "developerName": "fhdufhdu",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "websiteURL": "https://github.com/fhdufhdu/fhdufhdu-plugins",
+    "defaultPrompt": [
+      "이 레포 구조를 적은 토큰으로 파악해줘."
+    ]
+  }
+}

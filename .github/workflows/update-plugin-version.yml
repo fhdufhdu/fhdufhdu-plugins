@@ -39,6 +39,7 @@ jobs:
               "document-driven-dev",
               "wiki",
               "mac-file-cleanup",
+              "code-explore",
           ]
 
           plugin_manifests = [
@@ -90,6 +91,9 @@ jobs:
             plugins/mac-file-cleanup/plugin.json \
             plugins/mac-file-cleanup/.codex-plugin/plugin.json \
             plugins/mac-file-cleanup/.claude-plugin/plugin.json \
+            plugins/code-explore/plugin.json \
+            plugins/code-explore/.codex-plugin/plugin.json \
+            plugins/code-explore/.claude-plugin/plugin.json \
             .claude-plugin/marketplace.json
           git commit -m "chore: update plugin version to $VERSION [skip actions]"
           git push

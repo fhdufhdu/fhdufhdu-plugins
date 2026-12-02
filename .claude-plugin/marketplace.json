@@ -106,6 +106,27 @@
         "file-organization",
         "cleanup"
       ]
+    },
+    {
+      "name": "code-explore",
+      "source": "./plugins/code-explore",
+      "displayName": "Code Explore",
+      "description": "Explore codebases with few tokens using ripgrep, ast-grep, and Python ast: symbol outlines with line ranges, and budgeted search that summarizes large result sets.",
+      "version": "2026.1119.1795065396",
+      "author": {
+        "name": "fhdufhdu"
+      },
+      "homepage": "https://github.com/fhdufhdu/fhdufhdu-plugins",
+      "repository": "https://github.com/fhdufhdu/fhdufhdu-plugins",
+      "license": "MIT",
+      "category": "productivity",
+      "tags": [
+        "search",
+        "ripgrep",
+        "ast-grep",
+        "code-navigation",
+        "tokens"
+      ]
     }
   ]
 }

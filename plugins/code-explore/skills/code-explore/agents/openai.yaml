@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Explore"
+  short_description: "개요·예산 검색·범위 읽기로 토큰 아끼는 코드 탐색"
+  default_prompt: "$code-explore 이 레포 구조를 적은 토큰으로 파악해줘."
