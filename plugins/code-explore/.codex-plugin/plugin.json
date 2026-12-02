@@ -1,6 +1,6 @@
 {
   "name": "code-explore",
-  "version": "2026.1119.1795065396",
+  "version": "2026.1202.1796184866",
   "description": "Explore codebases with few tokens using ripgrep, ast-grep, and Python ast: symbol outlines with line ranges, and budgeted search that summarizes large result sets.",
   "author": {
     "name": "fhdufhdu"
