@@ -135,11 +135,15 @@ def outline_astgrep(paths: list[str]) -> dict[str, list[tuple[int, int, int, str
     result: dict[str, list] = defaultdict(list)
     if not langs:
         return result
-    # 대상 레포의 sgconfig.yml(customLanguages의 네이티브 라이브러리 등)을 읽지 않도록
-    # 빈 임시 디렉터리에서 절대 경로로 실행한다.
-    cmd = ["ast-grep", "scan", "--inline-rules", build_rules(langs), "--json=stream",
-           "--", *(os.path.abspath(p) for p in paths)]
+    # 대상 레포나 상위 디렉터리의 sgconfig.yml(customLanguages의 네이티브 라이브러리 등)을
+    # 읽지 않도록, 직접 만든 빈 설정을 -c로 고정하고 빈 임시 디렉터리에서 절대 경로로 실행한다.
+    targets = [os.path.abspath(p) for p in paths]
     with tempfile.TemporaryDirectory() as empty:
+        cfg = os.path.join(empty, "sgconfig.yml")
+        with open(cfg, "w") as f:
+            f.write("ruleDirs: []\n")
+        cmd = ["ast-grep", "scan", "-c", cfg, "--inline-rules", build_rules(langs),
+               "--json=stream", "--", *targets]
         proc = subprocess.run(cmd, capture_output=True, text=True, cwd=empty)
     if proc.returncode != 0 and not proc.stdout:
         raise RuntimeError(proc.stderr.strip()[:500])

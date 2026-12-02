@@ -96,10 +96,14 @@ def run_ast(args) -> int:
     if args.glob:
         for g in args.glob:
             cmd += ["--globs", g]
-    # 대상 레포의 sgconfig.yml(customLanguages의 네이티브 라이브러리 등)을 읽지 않도록
-    # 빈 임시 디렉터리에서 절대 경로로 실행한다.
+    # 대상 레포나 상위 디렉터리의 sgconfig.yml(customLanguages의 네이티브 라이브러리 등)을
+    # 읽지 않도록, 직접 만든 빈 설정을 -c로 고정하고 빈 임시 디렉터리에서 절대 경로로 실행한다.
     cmd += ["--", *(os.path.abspath(p) for p in (args.paths or ["."]))]
     with tempfile.TemporaryDirectory() as empty:
+        cfg = os.path.join(empty, "sgconfig.yml")
+        with open(cfg, "w") as f:
+            f.write("ruleDirs: []\n")
+        cmd[2:2] = ["-c", cfg]
         proc = subprocess.run(cmd, capture_output=True, text=True, cwd=empty)
     if proc.returncode not in (0, 1) and not proc.stdout:
         print(proc.stderr.strip()[:800], file=sys.stderr)
