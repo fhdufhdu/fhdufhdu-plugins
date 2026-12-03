@@ -10,7 +10,7 @@
       "source": "./plugins/mac-file-cleanup",
       "displayName": "Mac 파일 정리",
       "description": "Analyze and clean Mac storage, uninstall apps with their leftovers, and check system health using native macOS tools.",
-      "version": "2026.1202.1796184992",
+      "version": "2026.1204.1796341148",
       "author": {
         "name": "fhdufhdu"
       },
@@ -29,7 +29,7 @@
       "source": "./plugins/code-explore",
       "displayName": "Code Explore",
       "description": "Explore codebases with few tokens using ripgrep, ast-grep, and Python ast: symbol outlines with line ranges, and budgeted search that summarizes large result sets.",
-      "version": "2026.1202.1796184992",
+      "version": "2026.1204.1796341148",
       "author": {
         "name": "fhdufhdu"
       },
@@ -50,7 +50,7 @@
       "source": "./plugins/technical-writing",
       "displayName": "Technical Writing",
       "description": "Write and review technical documents with the Toss technical writing guide: choose a document type, structure information, and refine Korean sentences in formal style.",
-      "version": "2026.1202.1796184992",
+      "version": "2026.1204.1796341148",
       "author": {
         "name": "fhdufhdu"
       },
