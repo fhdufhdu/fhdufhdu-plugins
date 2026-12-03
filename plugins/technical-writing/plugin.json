@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "technical-writing",
+  "version": "2026.1202.1796184992",
+  "description": "Write and review technical documents with the Toss technical writing guide: choose a document type, structure information, and refine Korean sentences in formal style.",
+  "author": {
+    "name": "fhdufhdu"
+  },
+  "homepage": "https://github.com/fhdufhdu/fhdufhdu-plugins",
+  "repository": "https://github.com/fhdufhdu/fhdufhdu-plugins",
+  "keywords": [
+    "writing",
+    "documentation",
+    "technical-writing",
+    "korean",
+    "review"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Technical Writing",
+        "shortDescription": "토스 가이드 원칙으로 기술 문서 작성·리뷰",
+        "longDescription": "토스 테크니컬 라이팅 가이드의 세 단계(문서 유형 정하기, 정보 구조 만들기, 문장 다듬기)로 README·튜토리얼·트러블슈팅·API 레퍼런스를 합니다체로 쓰고 리뷰합니다.",
+        "developerName": "fhdufhdu",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "websiteURL": "https://github.com/fhdufhdu/fhdufhdu-plugins",
+        "defaultPrompt": [
+          "이 README를 리뷰하고 다듬어줘."
+        ]
+      }
+    }
+  }
+}

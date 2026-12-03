@@ -1,0 +1,4 @@
+interface:
+  display_name: "Technical Writing"
+  short_description: "토스 가이드 원칙으로 기술 문서 작성·리뷰"
+  default_prompt: "$technical-writing 이 README를 리뷰하고 다듬어줘."

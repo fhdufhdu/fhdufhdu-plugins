@@ -34,12 +34,9 @@ jobs:
           version = os.environ["VERSION"]
 
           plugin_names = [
-              "bookjakbookjak",
-              "feel-english",
-              "document-driven-dev",
-              "wiki",
               "mac-file-cleanup",
               "code-explore",
+              "technical-writing",
           ]
 
           plugin_manifests = [
@@ -79,21 +76,15 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add \
-            plugins/bookjakbookjak/.codex-plugin/plugin.json \
-            plugins/bookjakbookjak/.claude-plugin/plugin.json \
-            plugins/feel-english/.codex-plugin/plugin.json \
-            plugins/feel-english/.claude-plugin/plugin.json \
-            plugins/document-driven-dev/.codex-plugin/plugin.json \
-            plugins/document-driven-dev/.claude-plugin/plugin.json \
-            plugins/wiki/plugin.json \
-            plugins/wiki/.codex-plugin/plugin.json \
-            plugins/wiki/.claude-plugin/plugin.json \
             plugins/mac-file-cleanup/plugin.json \
             plugins/mac-file-cleanup/.codex-plugin/plugin.json \
             plugins/mac-file-cleanup/.claude-plugin/plugin.json \
             plugins/code-explore/plugin.json \
             plugins/code-explore/.codex-plugin/plugin.json \
             plugins/code-explore/.claude-plugin/plugin.json \
+            plugins/technical-writing/plugin.json \
+            plugins/technical-writing/.codex-plugin/plugin.json \
+            plugins/technical-writing/.claude-plugin/plugin.json \
             .claude-plugin/marketplace.json
           git commit -m "chore: update plugin version to $VERSION [skip actions]"
           git push

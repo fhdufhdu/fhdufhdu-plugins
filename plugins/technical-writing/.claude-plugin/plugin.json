@@ -1,0 +1,10 @@
+{
+  "name": "technical-writing",
+  "version": "2026.1202.1796184992",
+  "description": "Write and review technical documents with the Toss technical writing guide: choose a document type, structure information, and refine Korean sentences in formal style.",
+  "author": {
+    "name": "fhdufhdu"
+  },
+  "homepage": "https://github.com/fhdufhdu/fhdufhdu-plugins",
+  "repository": "https://github.com/fhdufhdu/fhdufhdu-plugins"
+}
