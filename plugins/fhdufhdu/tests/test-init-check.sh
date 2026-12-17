@@ -25,7 +25,7 @@ mkbin() { # $1=디렉터리 $2...=넣을 명령
   local d=$1; shift; mkdir -p "$d"
   for c in "$@"; do ln -sf "$(command -v "$c")" "$d/$c"; done
 }
-BASE_CMDS="bash jq rg ast-grep gsed python3 npx le dirname cat grep"
+BASE_CMDS="bash jq rg ast-grep gsed python3 npx le trash dirname cat grep"
 mkbin "$TMP/bin-full" $BASE_CMDS
 mkbin "$TMP/bin-nole" ${BASE_CMDS/ le/}
 

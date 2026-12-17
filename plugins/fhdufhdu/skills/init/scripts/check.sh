@@ -13,7 +13,7 @@ done
 
 # 1. deps
 missing=""
-for c in rg ast-grep gsed jq python3 npx le; do
+for c in rg ast-grep gsed jq python3 npx le trash; do
   command -v "$c" >/dev/null 2>&1 || missing="$missing $c"
 done
 if [ -n "$missing" ]; then

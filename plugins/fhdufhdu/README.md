@@ -23,7 +23,7 @@ codex plugin add fhdufhdu@fhdufhdu
 코드 탐색에 필요한 도구:
 
 ```bash
-brew install ripgrep ast-grep gnu-sed
+brew install ripgrep ast-grep gnu-sed jq
 ```
 
 `python3`도 필요합니다. ast-grep이 없으면 Python 외 언어의 개요는 정규식으로 근사합니다.

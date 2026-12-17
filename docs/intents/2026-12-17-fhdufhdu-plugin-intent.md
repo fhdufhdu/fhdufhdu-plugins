@@ -1,6 +1,6 @@
 # fhdufhdu 플러그인 통합 목표
 
-이 문서는 개인 설정과 이 저장소의 플러그인을 하나의 `fhdufhdu` 플러그인으로 합치는 작업의 목표와 범위를 정합니다. 구현 계획은 [2026-12-17-fhdufhdu-plugin-plan.md](2026-12-17-fhdufhdu-plugin-plan.md)에 있습니다.
+이 문서는 개인 설정과 이 저장소의 플러그인을 하나의 `fhdufhdu` 플러그인으로 합치는 작업의 목표와 범위를 정합니다. 이 작업 초기에 쓴 구현 계획(이력)은 [2026-12-17-fhdufhdu-plugin-plan.md](2026-12-17-fhdufhdu-plugin-plan.md)에 있습니다.
 
 ## 왜 하는가
 
