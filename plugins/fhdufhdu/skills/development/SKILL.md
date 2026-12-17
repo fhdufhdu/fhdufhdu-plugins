@@ -1,6 +1,6 @@
 ---
 name: development
-description: "코드·설정·스크립트·지시문(CLAUDE.md, SKILL.md)을 수정하기 전에 가장 먼저 호출한다. 파일을 열어 보기 전에, 작은 수정이라도 먼저 쓴다. 코드 작성 전반, 주석, HTML·CSS 화면, 비밀 값이 필요한 명령, 빌드·테스트 실행, 지시문 작성의 규칙을 고른다. '함수 추가해줘', '화면 만들어줘', '버튼 추가해줘', '주석 달아줘', '테스트 돌려줘'에 사용한다."
+description: "코드·설정·스크립트·지시문(CLAUDE.md, SKILL.md)을 수정하기 전에 가장 먼저 호출한다. 파일을 열어 보기 전에, 작은 수정이라도 먼저 쓴다. 코드 작성 전반, 주석, HTML·CSS 화면, 비밀 값이 필요한 명령, 지시문 작성의 규칙을 고른다. '함수 추가해줘', '화면 만들어줘', '버튼 추가해줘', '주석 달아줘'에 사용한다."
 ---
 
 # 개발 규칙
@@ -17,7 +17,6 @@ description: "코드·설정·스크립트·지시문(CLAUDE.md, SKILL.md)을 �
 | 주석 작성·수정 | `references/code-comments.md` |
 | HTML·CSS·클라이언트 JS, 화면 | `references/web-ui.md` |
 | API 키·토큰·비밀번호가 필요한 명령 | `references/secrets.md` |
-| 빌드·테스트·설치·서버 실행 | `references/command-output.md` |
 | CLAUDE.md·스킬·훅·서브에이전트 지시서 작성 | `references/rule-authoring.md` |
 
 ## 진행 순서

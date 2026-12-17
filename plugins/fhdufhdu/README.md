@@ -72,16 +72,13 @@ skills/mac-status/scripts/snapshot.sh                               # 상태 수
 
 보호 목록, 후보 선별, 미리보기 후 승인 방식은 [Mole](https://github.com/tw93/Mole)의 보안 설계와 사고 기록을 참고했습니다.
 
-## 명령 출력과 훅
+## 플랫폼
 
-- `bin/live-log '<제목>' '<명령>'`은 오래 걸리는 명령을 실행하고 전체 출력을 `~/.claude/live-logs/`에 남깁니다. 첫 줄에 로그 경로, 끝에 마지막 40줄을 출력하며 명령의 종료 코드를 그대로 돌려줍니다. `LIVE_LOG_DIR`로 로그 폴더를 바꿀 수 있습니다.
-- `hooks/require-live-logs.sh`는 빌드·테스트·설치·서버 실행 명령이 `live-log` 없이 실행되면 막고, `${CLAUDE_PLUGIN_ROOT}/bin/live-log`의 절대 경로로 사용법을 알려 줍니다.
-- 확인함: 플러그인 `bin/`이 Bash 도구의 PATH에 들어가 `live-log`를 바로 쓸 수 있습니다.
-- 훅, MCP, `bin/`은 Claude Code 전용입니다. Codex에서는 스킬만 쓸 수 있습니다.
+MCP는 Claude Code 전용입니다. Codex에서는 스킬만 쓸 수 있습니다.
 
 ## 상주 비용
 
-스킬 10개의 description 합계는 2,040자입니다(한도 3,000자). 스킬 하나는 최대 276자입니다(한도 400자). 설치하지 않은 플러그인은 `claude plugin details`로 조회되지 않아 SKILL.md의 `description` 글자 수를 스크립트로 세었습니다.
+스킬 9개의 description 합계는 1,838자입니다(한도 3,000자). 스킬 하나는 최대 276자입니다(한도 400자). 각 SKILL.md 프런트매터의 `description` 값을 따옴표를 빼고 스크립트로 세었습니다.
 
 ## 호출 평가
 

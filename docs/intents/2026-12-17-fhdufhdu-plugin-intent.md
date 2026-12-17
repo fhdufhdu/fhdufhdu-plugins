@@ -11,7 +11,7 @@
 
 1. 이 저장소의 `code-explore`, `mac-file-cleanup`, `technical-writing` 플러그인을 `fhdufhdu` 플러그인 하나로 합칩니다.
 2. CLAUDE.md의 내용을 `fhdufhdu` 플러그인의 스킬로 옮깁니다. CLAUDE.md가 가리키던 외부 스킬(superpowers, modern-web-guidance, local-envs, interview-me)은 필요한 부분만 떼어 이 플러그인에 맞게 고칩니다.
-3. live-log 강제 훅과 `live-log` 명령을 플러그인 안에서 설정합니다.
+3. live-log는 플러그인에 넣지 않고, `init`이 예전 live-log 설정(사용자 훅, `~/.claude/bin/live-log`, `~/.claude/hooks/require-live-logs.sh`)을 정리합니다.
 4. `init` 스킬 한 번으로 플러그인이 요구하는 설정(의존 도구 확인, 겹치는 플러그인 끄기, 예전 설정 제거, CLAUDE.md 정리)을 끝냅니다.
 5. CLAUDE.md는 거의 비우고, 에이전트가 스킬을 스스로 호출하는지 적은 토큰으로 평가합니다.
 6. 회사(altools) 내용은 플러그인에 넣지 않고 CLAUDE.md에서도 뺍니다.

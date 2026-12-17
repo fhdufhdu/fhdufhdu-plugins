@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fhdufhdu",
   "version": "2026.1204.1796341148",
-  "description": "개인 개발 워크플로(요청 정리, 계획, 구현, 코딩 규칙), 적은 토큰의 코드 탐색, 기술 문서 작성, Mac 정리를 한 플러그인에 담습니다.",
+  "description": "개인 개발 워크플로(요청 정리, 구현, 코딩 규칙), 적은 토큰의 코드 탐색, 기술 문서 작성, Mac 정리를 한 플러그인에 담습니다.",
   "author": {
     "name": "fhdufhdu"
   },
@@ -20,7 +20,7 @@
       "interface": {
         "displayName": "fhdufhdu",
         "shortDescription": "개발 워크플로, 코드 탐색, 기술 문서, Mac 정리",
-        "longDescription": "개인 개발 워크플로(요청 정리, 계획, 구현, 코딩 규칙), 적은 토큰의 코드 탐색, 기술 문서 작성, Mac 정리를 한 플러그인에 담습니다.",
+        "longDescription": "개인 개발 워크플로(요청 정리, 구현, 코딩 규칙), 적은 토큰의 코드 탐색, 기술 문서 작성, Mac 정리를 한 플러그인에 담습니다.",
         "developerName": "fhdufhdu",
         "category": "Productivity",
         "capabilities": [
