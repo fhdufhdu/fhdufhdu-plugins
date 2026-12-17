@@ -86,11 +86,11 @@
 
 **파일:**
 - 만들기: `plugins/fhdufhdu/skills/development/SKILL.md`, `.../development/agents/openai.yaml`
-- 만들기: `.../development/docs/` 아래 `principles.md`, `code-comments.md`, `web-ui.md`, `secrets.md`, `command-output.md`, `rule-authoring.md`
+- 만들기: `.../development/references/` 아래 `principles.md`, `code-comments.md`, `web-ui.md`, `secrets.md`, `command-output.md`, `rule-authoring.md`
 - 만들기: `plugins/fhdufhdu/.mcp.json`(서버 이름 `local-envs`, 명령 `le`, 인자 `mcp`)
 
 **인터페이스:**
-- 만드는 것: 스킬 `fhdufhdu:development`. 다른 스킬(Task 5의 execute-plan)은 서브에이전트 지시서에 `docs/` 문서의 절대 경로를 넣을 때 이 폴더를 가리킵니다.
+- 만드는 것: 스킬 `fhdufhdu:development`. 다른 스킬(Task 5의 execute-plan)은 서브에이전트 지시서에 `references/` 문서의 절대 경로를 넣을 때 이 폴더를 가리킵니다.
 - 소비하는 것: Task 2의 live-log 경로 규칙
 
 - [ ] **1단계: SKILL.md를 altools `development`의 진행 방식으로 씁니다.**
@@ -146,7 +146,7 @@
 - 만들기: `.../execute-plan/references/implementer-brief.md`, `.../execute-plan/references/reviewer-brief.md`
 
 **인터페이스:**
-- 소비하는 것: Task 4의 목표·계획 문서, Task 3의 `development/docs/` 절대 경로
+- 소비하는 것: Task 4의 목표·계획 문서, Task 3의 `development/references/` 절대 경로
 
 - [ ] **1단계: SKILL.md를 씁니다.** 출처는 CLAUDE.md "구현 세션", "서브에이전트" 절과 subagent-driven-development입니다.
   - **준비**: 계획과 목표 문서를 읽고, 계획의 브랜치로 전환하고, 작업 단위를 할 일 목록으로 옮깁니다.
@@ -157,7 +157,7 @@
     4. 통과하면 커밋을 확인합니다.
   - **마무리**: 전체 브랜치를 `opus` 서브에이전트로 최종 리뷰하고, 목표 문서의 성공·실패 기준과 대조한 결과를 보고합니다. 푸시·PR 여부를 묻고 멈춥니다.
   - **모델 지정**: 서브에이전트를 부를 때 `model`을 항상 적습니다.
-- [ ] **2단계: implementer-brief.md를 씁니다.** 메인이 채울 빈칸은 작업 단위 본문, 목표 문서 경로, 해당 `development/docs/` 절대 경로 목록입니다. 지시할 내용은 다음과 같습니다.
+- [ ] **2단계: implementer-brief.md를 씁니다.** 메인이 채울 빈칸은 작업 단위 본문, 목표 문서 경로, 해당 `development/references/` 절대 경로 목록입니다. 지시할 내용은 다음과 같습니다.
   - 수정 전에 문서를 읽고, 마친 뒤 대조합니다.
   - 테스트를 먼저 씁니다.
   - 오래 걸리는 명령은 live-log로 실행합니다.

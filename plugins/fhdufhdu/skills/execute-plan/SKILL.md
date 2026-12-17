@@ -12,7 +12,7 @@ description: "docs/intents/의 계획 문서를 작업 단위별 서브에이전
 1. 계획 문서(`docs/intents/YYYY-MM-DD-<주제>-plan.md`)와 같은 주제의 목표 문서(`-intent.md`)를 읽는다. 계획 문서가 없으면 `fhdufhdu:plan`을 먼저 쓰라고 안내하고 멈춘다.
 2. 계획 헤더의 브랜치로 전환한다. 브랜치가 없으면 만든다.
 3. 작업 단위를 할 일 목록으로 옮긴다.
-4. 이 작업에 필요한 `fhdufhdu:development` 문서를 고른다. 문서 표는 `../development/SKILL.md`에 있다. 고른 문서의 절대 경로 목록은 이 SKILL.md가 있는 폴더의 절대 경로에 `../development/docs/<파일>`을 붙여 만든다.
+4. 이 작업에 필요한 `fhdufhdu:development` 문서를 고른다. 문서 표는 `../development/SKILL.md`에 있다. 고른 문서의 절대 경로 목록은 이 SKILL.md가 있는 폴더의 절대 경로에 `../development/references/<파일>`을 붙여 만든다.
 
 ## 작업 단위마다 반복
 

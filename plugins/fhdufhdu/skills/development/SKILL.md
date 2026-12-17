@@ -13,12 +13,12 @@ description: "코드·설정·스크립트·지시문(CLAUDE.md, SKILL.md)을 �
 
 | 상황 | 문서 |
 |---|---|
-| 코드 작성 전반 | `docs/principles.md` |
-| 주석 작성·수정 | `docs/code-comments.md` |
-| HTML·CSS·클라이언트 JS, 화면 | `docs/web-ui.md` |
-| API 키·토큰·비밀번호가 필요한 명령 | `docs/secrets.md` |
-| 빌드·테스트·설치·서버 실행 | `docs/command-output.md` |
-| CLAUDE.md·스킬·훅·서브에이전트 지시서 작성 | `docs/rule-authoring.md` |
+| 코드 작성 전반 | `references/principles.md` |
+| 주석 작성·수정 | `references/code-comments.md` |
+| HTML·CSS·클라이언트 JS, 화면 | `references/web-ui.md` |
+| API 키·토큰·비밀번호가 필요한 명령 | `references/secrets.md` |
+| 빌드·테스트·설치·서버 실행 | `references/command-output.md` |
+| CLAUDE.md·스킬·훅·서브에이전트 지시서 작성 | `references/rule-authoring.md` |
 
 ## 진행 순서
 
