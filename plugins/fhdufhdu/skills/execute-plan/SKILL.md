@@ -16,6 +16,8 @@ description: "docs/intents/의 계획 문서를 작업 단위별 서브에이전
 
 ## 작업 단위마다 반복
 
+구현을 맡기기 전에 `git rev-parse HEAD`로 기준 커밋을 기록해 `{{기준 커밋..HEAD}}`에 쓴다.
+
 1. **구현**: `references/implementer-brief.md`의 빈칸을 채워 구현 서브에이전트에 맡긴다. `model`은 `sonnet`이고, 단순·기계적인 단위는 `haiku`다.
 2. **검토**: `references/reviewer-brief.md`의 빈칸을 채워 검토 서브에이전트(`model: sonnet`)에 맡긴다.
 3. **수정**: 판정이 `수정 필요`이면 같은 구현 서브에이전트에 지적 목록을 주어 고치게 하고 다시 검토한다. 최대 2회까지 하고, 넘으면 사용자에게 묻는다.
