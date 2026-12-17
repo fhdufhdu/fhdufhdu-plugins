@@ -61,7 +61,7 @@ elif [ "$bad_settings" -eq 1 ]; then
   echo "WARN user-hook 설정 파일을 읽지 못함"
 else
   n=$(printf '%s' "$settings_json" | jq '[.hooks // {} | .. | objects | .command? | strings | select(contains("require-live-logs.sh"))] | length')
-  if [ "${n:-0}" -gt 0 ]; then echo "TODO user-hook 사용자 설정에 require-live-logs.sh 훅이 있음 ($n개)"
+  if [ "${n:-0}" -gt 0 ]; then echo "TODO user-hook 사용자 설정에 require-live-logs.sh 훅이 있음 (${n}개)"
   else echo "OK user-hook 사용자 설정에 해당 훅 없음"; fi
 fi
 

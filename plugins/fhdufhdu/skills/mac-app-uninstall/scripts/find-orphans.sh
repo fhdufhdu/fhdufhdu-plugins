@@ -56,7 +56,7 @@ prog_of() {
 
 n_installed=$(wc -l < "$TMP/installed" | tr -d ' ')
 if [ "$n_installed" -lt 20 ]; then
-  echo "error: 설치된 앱을 거의 찾지 못했습니다($n_installed개). Spotlight·권한 문제일 수 있어 판정하지 않습니다." >&2
+  echo "error: 설치된 앱을 거의 찾지 못했습니다(${n_installed}개). Spotlight·권한 문제일 수 있어 판정하지 않습니다." >&2
   exit 1
 fi
 echo "# installed_ids	$n_installed"

@@ -45,6 +45,9 @@ for k in old-plugins overlap-plugins user-hook old-files claude-md; do
 done
 expect_line "dirty: OK deps" "$OUT" "^OK deps "
 expect_line "dirty: old-plugins lists enabled only" "$OUT" "^TODO old-plugins .*code-explore@fhdufhdu"
+# macOS 기본 bash 3.2는 UTF-8 로캘에서 변수 바로 뒤의 한글 바이트까지 변수 이름으로 읽는다.
+OUT=$(LC_ALL=en_US.UTF-8 PATH="$TMP/bin-full" /bin/bash "$CHECK" --settings "$TMP/dirty.json" --home "$HOME_DIRTY")
+expect_line "dirty: user-hook count in bash 3.2 UTF-8" "$OUT" "^TODO user-hook .*\(1개\)$"
 if printf '%s\n' "$OUT" | grep "^TODO old-plugins" | grep -q technical-writing; then
   echo "FAIL dirty: disabled plugin listed"; FAILS=$((FAILS + 1)); else echo "PASS dirty: disabled plugin not listed"; fi
 
