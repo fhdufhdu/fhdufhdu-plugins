@@ -1,0 +1,4 @@
+interface:
+  display_name: "Init"
+  short_description: "fhdufhdu 플러그인 초기 설정 점검과 정리(예전 플러그인·훅·파일·CLAUDE.md)"
+  default_prompt: "$init fhdufhdu 플러그인 초기 설정해줘."
