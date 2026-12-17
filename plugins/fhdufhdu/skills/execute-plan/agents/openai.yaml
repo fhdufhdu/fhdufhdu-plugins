@@ -1,0 +1,4 @@
+interface:
+  display_name: "Execute Plan"
+  short_description: "docs/intents의 계획을 작업 단위별 서브에이전트로 구현하고 검토"
+  default_prompt: "$execute-plan docs/intents/2026-12-01-auth-plan.md 계획대로 구현해줘."
