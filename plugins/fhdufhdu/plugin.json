@@ -24,7 +24,8 @@
         "developerName": "fhdufhdu",
         "category": "Productivity",
         "capabilities": [
-          "Interactive"
+          "Interactive",
+          "Write"
         ],
         "websiteURL": "https://github.com/fhdufhdu/fhdufhdu-plugins",
         "defaultPrompt": [
