@@ -68,6 +68,13 @@ skills/mac-status/scripts/snapshot.sh                               # 상태 수
 
 보호 목록, 후보 선별, 미리보기 후 승인 방식은 [Mole](https://github.com/tw93/Mole)의 보안 설계와 사고 기록을 참고했습니다.
 
+## 명령 출력과 훅
+
+- `bin/live-log '<제목>' '<명령>'`은 오래 걸리는 명령을 실행하고 전체 출력을 `~/.claude/live-logs/`에 남깁니다. 첫 줄에 로그 경로, 끝에 마지막 40줄을 출력하며 명령의 종료 코드를 그대로 돌려줍니다. `LIVE_LOG_DIR`로 로그 폴더를 바꿀 수 있습니다.
+- `hooks/require-live-logs.sh`는 빌드·테스트·설치·서버 실행 명령이 `live-log` 없이 실행되면 막고, `${CLAUDE_PLUGIN_ROOT}/bin/live-log`의 절대 경로로 사용법을 알려 줍니다.
+- 플러그인 `bin/`이 Bash 도구의 PATH에 들어가는지는 확인하지 못했습니다(`claude -p`가 로그인 만료로 실행되지 않았습니다). PATH에 없어도 훅이 절대 경로를 알려 주므로 동작에는 지장이 없습니다.
+- 훅, MCP, `bin/`은 Claude Code 전용입니다. Codex에서는 스킬만 쓸 수 있습니다.
+
 ## 라이선스와 출처
 
 플러그인이 참고한 외부 저작물의 저작권과 라이선스는 [NOTICE.md](./NOTICE.md)에 적습니다.

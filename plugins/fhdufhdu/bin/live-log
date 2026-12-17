@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# 사용법: live-log '<표시용 제목>' '<명령>'
+# 명령을 현재 폴더에서 bash로 실행하고 전체 출력을 로그 폴더(LIVE_LOG_DIR, 기본 ~/.claude/live-logs)에 남긴다.
+# 로그 경로를 먼저 출력하고, 끝나면 마지막 40줄과 명령의 종료 코드를 그대로 돌려준다.
+set -u
+if [ $# -ne 2 ]; then
+  echo "사용법: live-log '<제목>' '<명령>'" >&2
+  exit 64
+fi
+TITLE=$1
+CMD=$2
+LOG_DIR=${LIVE_LOG_DIR:-$HOME/.claude/live-logs}
+mkdir -p -m 700 "$LOG_DIR"
+LOG="$LOG_DIR/$(date +%Y%m%d-%H%M%S)-$$.log"
+echo "$LOG"
+export PYTHONUNBUFFERED=1
+{ printf '# live-logs cwd=%s\n# live-logs title=%s\n' "$PWD" "$TITLE"; bash -c "$CMD"; } > "$LOG" 2>&1
+RC=$?
+printf '\n# live-logs exit=%s\n' "$RC" >> "$LOG"
+tail -n 40 "$LOG"
+exit "$RC"
