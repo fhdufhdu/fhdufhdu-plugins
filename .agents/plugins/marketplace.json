@@ -5,34 +5,10 @@
   },
   "plugins": [
     {
-      "name": "mac-file-cleanup",
+      "name": "fhdufhdu",
       "source": {
         "source": "local",
-        "path": "./plugins/mac-file-cleanup"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "code-explore",
-      "source": {
-        "source": "local",
-        "path": "./plugins/code-explore"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "technical-writing",
-      "source": {
-        "source": "local",
-        "path": "./plugins/technical-writing"
+        "path": "./plugins/fhdufhdu"
       },
       "policy": {
         "installation": "AVAILABLE",

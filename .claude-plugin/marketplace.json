@@ -6,10 +6,10 @@
   "description": "fhdufhdu plugin marketplace.",
   "plugins": [
     {
-      "name": "mac-file-cleanup",
-      "source": "./plugins/mac-file-cleanup",
-      "displayName": "Mac 파일 정리",
-      "description": "Analyze and clean Mac storage, uninstall apps with their leftovers, and check system health using native macOS tools.",
+      "name": "fhdufhdu",
+      "source": "./plugins/fhdufhdu",
+      "displayName": "fhdufhdu",
+      "description": "개인 개발 워크플로(요청 정리, 계획, 구현, 코딩 규칙), 적은 토큰의 코드 탐색, 기술 문서 작성, Mac 정리를 한 플러그인에 담습니다.",
       "version": "2026.1204.1796341148",
       "author": {
         "name": "fhdufhdu"
@@ -18,52 +18,10 @@
       "repository": "https://github.com/fhdufhdu/fhdufhdu-plugins",
       "category": "productivity",
       "tags": [
-        "macos",
-        "storage",
-        "file-organization",
-        "cleanup"
-      ]
-    },
-    {
-      "name": "code-explore",
-      "source": "./plugins/code-explore",
-      "displayName": "Code Explore",
-      "description": "Explore codebases with few tokens using ripgrep, ast-grep, and Python ast: symbol outlines with line ranges, and budgeted search that summarizes large result sets.",
-      "version": "2026.1204.1796341148",
-      "author": {
-        "name": "fhdufhdu"
-      },
-      "homepage": "https://github.com/fhdufhdu/fhdufhdu-plugins",
-      "repository": "https://github.com/fhdufhdu/fhdufhdu-plugins",
-      "license": "MIT",
-      "category": "productivity",
-      "tags": [
-        "search",
-        "ripgrep",
-        "ast-grep",
+        "workflow",
         "code-navigation",
-        "tokens"
-      ]
-    },
-    {
-      "name": "technical-writing",
-      "source": "./plugins/technical-writing",
-      "displayName": "Technical Writing",
-      "description": "Write and review technical documents with the Toss technical writing guide: choose a document type, structure information, and refine Korean sentences in formal style.",
-      "version": "2026.1204.1796341148",
-      "author": {
-        "name": "fhdufhdu"
-      },
-      "homepage": "https://github.com/fhdufhdu/fhdufhdu-plugins",
-      "repository": "https://github.com/fhdufhdu/fhdufhdu-plugins",
-      "license": "CC-BY-NC-SA-4.0",
-      "category": "productivity",
-      "tags": [
-        "writing",
-        "documentation",
         "technical-writing",
-        "korean",
-        "review"
+        "macos"
       ]
     }
   ]
