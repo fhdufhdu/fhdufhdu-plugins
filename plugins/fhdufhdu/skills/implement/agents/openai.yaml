@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implement"
+  short_description: "docs/intents의 목표 문서를 작업 단위별 서브에이전트로 구현하고 검토"
+  default_prompt: "$implement docs/intents/2026-12-01-auth-intent.md 목표 문서대로 구현해줘."

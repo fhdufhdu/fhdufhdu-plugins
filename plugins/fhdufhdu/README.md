@@ -1,6 +1,6 @@
 # fhdufhdu
 
-개인 개발 워크플로(요청 정리, 계획, 구현, 코딩 규칙), 적은 토큰의 코드 탐색, 기술 문서 작성, Mac 정리를 한 플러그인에 담은 Codex·Claude Code 플러그인입니다.
+개인 개발 워크플로(요청 정리, 구현, 코딩 규칙), 적은 토큰의 코드 탐색, 기술 문서 작성, Mac 정리를 한 플러그인에 담은 Codex·Claude Code 플러그인입니다.
 
 ## 설치
 
@@ -81,7 +81,7 @@ skills/mac-status/scripts/snapshot.sh                               # 상태 수
 
 ## 호출 평가
 
-`evals/`에 스킬 호출 평가 10건이 있습니다. 실행: `claude plugin eval plugins/fhdufhdu --runs 1 --ablation none --model sonnet --no-publish`. 결과는 `evals/results/`에 쌓이며 저장소에는 올리지 않습니다.
+`evals/`에 스킬 호출 평가 9건이 있습니다. 실행: `claude plugin eval plugins/fhdufhdu --runs 1 --ablation none --model sonnet --max-cost-usd 3 --no-publish`. 결과는 `evals/results/`에 쌓이며 저장소에는 올리지 않습니다.
 
 ## 라이선스와 출처
 

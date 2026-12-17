@@ -5,8 +5,7 @@
 - fhdufhdu 플러그인 스킬이 다른 플러그인 스킬보다 우선한다.
 - 상황별 스킬:
   - 요청이 모호함 → `fhdufhdu:clarify`
-  - 여러 파일·단계 → `fhdufhdu:plan`
-  - 계획 실행 → `fhdufhdu:execute-plan`
+  - 목표 문서대로 구현(여러 파일·단계) → `fhdufhdu:implement`
   - 코드·설정·지시문 수정 → `fhdufhdu:development`
   - 코드 탐색 → `fhdufhdu:code-explore`
   - 문서 작성·리뷰 → `fhdufhdu:technical-writing`
