@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clarify"
+  short_description: "모호한 요청을 작업 전에 질문으로 정리하고 목표 문서로 저장"
+  default_prompt: "$clarify 대시보드 하나 만들어줘. 작업 전에 빠진 정보부터 물어봐줘."

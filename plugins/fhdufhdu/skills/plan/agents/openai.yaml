@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan"
+  short_description: "여러 파일을 바꾸는 작업의 구현 계획을 docs/intents에 저장"
+  default_prompt: "$plan 인증 모듈을 세션에서 JWT로 전부 바꾸는 구현 계획을 세워줘."
