@@ -71,5 +71,12 @@ OUT=$(run "$TMP/bin-nojq" "$TMP/dirty.json" "$HOME_CLEAN"); RC=$?
 expect_line "no-jq: WARN deps includes jq" "$OUT" "^WARN deps .*\bjq\b"
 expect_line "no-jq: WARN old-plugins jq 없음" "$OUT" "^WARN old-plugins .*jq 없음"
 
+printf '{ not json' > "$TMP/broken.json"
+OUT=$(run "$TMP/bin-full" "$TMP/broken.json" "$HOME_CLEAN"); RC=$?
+[ "$RC" -eq 0 ] && echo "PASS broken settings: exit 0" || { echo "FAIL broken settings: exit $RC"; FAILS=$((FAILS + 1)); }
+for k in old-plugins overlap-plugins user-hook; do
+  expect_line "broken settings: WARN $k" "$OUT" "^WARN $k .*설정 파일을 읽지 못함"
+done
+
 [ "$FAILS" -eq 0 ] || { echo "$FAILS failed"; exit 1; }
 echo "all passed"

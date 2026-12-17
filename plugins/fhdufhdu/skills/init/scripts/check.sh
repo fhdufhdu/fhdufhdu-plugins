@@ -25,10 +25,13 @@ fi
 # 설정 기반 항목: jq가 없으면 WARN으로 보고한다.
 have_jq=1; command -v jq >/dev/null 2>&1 || have_jq=0
 if [ "$have_jq" -eq 1 ]; then
-  if [ -f "$SETTINGS" ] && jq -e . "$SETTINGS" >/dev/null 2>&1; then
+  bad_settings=0
+  if [ ! -f "$SETTINGS" ]; then
+    settings_json='{}'
+  elif jq -e . "$SETTINGS" >/dev/null 2>&1; then
     settings_json=$(cat "$SETTINGS")
   else
-    settings_json='{}'
+    settings_json='{}'; bad_settings=1
   fi
   enabled() { # $@=플러그인 ID들 → 켜져 있는 ID를 공백으로 이어 출력
     local id
@@ -41,6 +44,7 @@ fi
 report_plugins() { # $1=항목 $2=설명 $3...=플러그인 ID들
   local item=$1 desc=$2 on; shift 2
   if [ "$have_jq" -eq 0 ]; then echo "WARN $item jq 없음"; return; fi
+  if [ "$bad_settings" -eq 1 ]; then echo "WARN $item 설정 파일을 읽지 못함"; return; fi
   on=$(enabled "$@")
   if [ -n "$on" ]; then echo "TODO $item $desc: ${on% }"; else echo "OK $item 켜진 항목 없음"; fi
 }
@@ -53,6 +57,8 @@ report_plugins overlap-plugins "겹치는 플러그인이 켜져 있음" \
 # 4. user-hook
 if [ "$have_jq" -eq 0 ]; then
   echo "WARN user-hook jq 없음"
+elif [ "$bad_settings" -eq 1 ]; then
+  echo "WARN user-hook 설정 파일을 읽지 못함"
 else
   n=$(printf '%s' "$settings_json" | jq '[.hooks // {} | .. | objects | .command? | strings | select(contains("require-live-logs.sh"))] | length')
   if [ "${n:-0}" -gt 0 ]; then echo "TODO user-hook 사용자 설정에 require-live-logs.sh 훅이 있음 ($n개)"
