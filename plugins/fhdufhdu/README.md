@@ -34,7 +34,7 @@ brew install ripgrep ast-grep gnu-sed jq
 
 | 스킬 | 하는 일 | 요청 예시 |
 | --- | --- | --- |
-| `clarify` | 대상·범위·위치·목적이 불확실한 요청을 인터뷰로 정리해 목표 문서를 `docs/intents/`에 저장합니다. | `대시보드 하나 만들어줘`, `이거 더 좋게 개선해줘` |
+| `clarify` | 목적이나 성공 기준이 불확실한 새 기능·프로젝트, 기존 구조·절차·규칙의 재설계를 제안·구현 전에 인터뷰로 정리해 목표 문서를 `docs/intents/`에 저장합니다. | `대시보드 만들고 싶어`, `구조를 다시 잡아보자` |
 | `implement` | 목표 문서(`-intent.md`)를 작업 단위별 서브에이전트로 구현하고 검토합니다. | `intent 문서대로 구현해줘`, `이 목표 문서로 개발 진행해줘` |
 | `development` | 코드·설정·지시문을 수정하기 전에 상황에 맞는 코딩 규칙 문서를 골라 따릅니다. | `함수 추가해줘`, `버튼 추가해줘` |
 | `init` | 플러그인 초기 설정을 점검하고 승인받아 도구와 예전 설정, CLAUDE.md를 정리합니다. | `fhdufhdu 플러그인 초기 설정해줘`, `예전 설정 정리해줘` |
@@ -78,11 +78,11 @@ MCP는 Claude Code 전용입니다. Codex에서는 스킬만 쓸 수 있습니�
 
 ## 상주 비용
 
-스킬 9개의 description 합계는 1,838자입니다(한도 3,000자). 스킬 하나는 최대 276자입니다(한도 400자). 각 SKILL.md 프런트매터의 `description` 값을 따옴표를 빼고 스크립트로 세었습니다.
+스킬 9개의 description 합계는 1,933자입니다(한도 3,000자). 스킬 하나는 최대 276자입니다(한도 400자). 각 SKILL.md 프런트매터의 `description` 값을 따옴표를 빼고 스크립트로 세었습니다.
 
 ## 호출 평가
 
-`evals/`에 스킬 호출 평가 9건이 있습니다. 실행: `claude plugin eval plugins/fhdufhdu --runs 1 --ablation none --model sonnet --max-cost-usd 3 --no-publish`. 결과는 `evals/results/`에 쌓이며 저장소에는 올리지 않습니다.
+`evals/`에 스킬 호출 평가 10건이 있습니다. 실행: `claude plugin eval plugins/fhdufhdu --runs 1 --ablation none --model sonnet --max-cost-usd 3 --no-publish`. 결과는 `evals/results/`에 쌓이며 저장소에는 올리지 않습니다.
 
 ## 라이선스와 출처
 
