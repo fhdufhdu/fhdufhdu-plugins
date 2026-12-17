@@ -75,6 +75,14 @@ skills/mac-status/scripts/snapshot.sh                               # 상태 수
 - 확인함: 플러그인 `bin/`이 Bash 도구의 PATH에 들어가 `live-log`를 바로 쓸 수 있습니다.
 - 훅, MCP, `bin/`은 Claude Code 전용입니다. Codex에서는 스킬만 쓸 수 있습니다.
 
+## 상주 비용
+
+스킬 10개의 description 합계는 2,040자입니다(한도 3,000자). 스킬 하나는 최대 276자입니다(한도 400자). 설치하지 않은 플러그인은 `claude plugin details`로 조회되지 않아 SKILL.md의 `description` 글자 수를 스크립트로 세었습니다.
+
+## 호출 평가
+
+`evals/`에 스킬 호출 평가 10건이 있습니다. 실행: `claude plugin eval plugins/fhdufhdu --runs 1 --ablation none --model sonnet --no-publish`. 결과는 `evals/results/`에 쌓이며 저장소에는 올리지 않습니다.
+
 ## 라이선스와 출처
 
 플러그인이 참고한 외부 저작물의 저작권과 라이선스는 [NOTICE.md](./NOTICE.md)에 적습니다.
