@@ -1,0 +1,4 @@
+interface:
+  display_name: "Development"
+  short_description: "코드·지시문을 고치기 전에 해당 규칙 문서를 읽고 대조하는 개발 규칙"
+  default_prompt: "$development 이 기능을 추가하기 전에 해당하는 규칙 문서를 읽고 진행해줘."
