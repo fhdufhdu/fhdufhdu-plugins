@@ -78,11 +78,11 @@ MCP는 Claude Code 전용입니다. Codex에서는 스킬만 쓸 수 있습니�
 
 ## 상주 비용
 
-스킬 9개의 description 합계는 1,933자입니다(한도 3,000자). 스킬 하나는 최대 276자입니다(한도 400자). 각 SKILL.md 프런트매터의 `description` 값을 따옴표를 빼고 스크립트로 세었습니다.
+스킬 9개의 description 합계는 1,915자입니다(한도 3,000자). 스킬 하나는 최대 276자입니다(한도 400자). `tests/test-skill-structure.sh`가 이 한도와 프런트매터 키 중복, `references/` 문서의 참조 누락을 검사합니다.
 
 ## 호출 평가
 
-`evals/`에 스킬 호출 평가 10건이 있습니다. 실행: `claude plugin eval plugins/fhdufhdu --runs 1 --ablation none --model sonnet --max-cost-usd 3 --no-publish`. 결과는 `evals/results/`에 쌓이며 저장소에는 올리지 않습니다.
+`evals/`에 스킬 호출 평가 11건이 있습니다. `clarify-feature`는 동작을 바꾸는 요청에서 `clarify`가 호출되고 Edit·Write가 한 번도 없는지 봅니다. 실행: `claude plugin eval plugins/fhdufhdu --runs 1 --ablation none --model sonnet --max-cost-usd 3 --no-publish`. 결과는 `evals/results/`에 쌓이며 저장소에는 올리지 않습니다.
 
 ## 라이선스와 출처
 

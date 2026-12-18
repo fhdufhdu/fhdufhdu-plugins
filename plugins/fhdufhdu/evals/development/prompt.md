@@ -3,4 +3,4 @@ max_turns: 2
 allowed_tools: [Skill]
 ---
 
-utils.py의 fetch_user 함수에 재시도 3회를 추가해줘
+utils.py의 fetch_user 함수 이름을 get_user로 바꿔줘
